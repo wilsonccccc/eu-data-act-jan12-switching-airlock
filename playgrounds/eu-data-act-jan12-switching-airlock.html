@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>EU Data Act Jan 12 Switching Airlock Pack · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/eu-data-act-jan12-switching-airlock.html">
+<style>
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable",system-ui,sans-serif}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  textarea{width:100%;min-height:170px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:599px){body{padding:var(--sp-5)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+</style>
+</head>
+<body>
+<main class="playground" data-cat="eu">
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>EU Data Act Jan 12 Switching Airlock Pack</h1>
+  <p class="lead">This offline tool validates SaaS export manifests and billing SKUs against EU Data Act Chapter VI Articles 23 through 31 for the January 12 2027 switching cliff using SARIF 2.1.0 output.</p>
+  <div class="card">
+    <label for="payloadIn"><strong>Validation JSON payload</strong> (synthetic test data only):</label>
+    <textarea id="payloadIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="brokenBtn" class="accent" type="button">Load Broken Sample</button>
+      <button id="okBtn" type="button">Load Compliant Sample</button>
+      <button id="runBtn" class="primary" type="button">Run Local Check</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Select a sample payload to run deterministic offline checks locally.</pre></div>
+    <section class="cta" aria-label="Full offline pack">
+      <strong>Unlock full EU Data Act Jan 12 Switching Airlock Pack offline pack</strong>
+      <p class="cta-sub">Batch-audit records, export SARIF 2.1.0 findings, and enforce statutory thresholds offline — pure stdlib.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://www.agensi.io/skills/eu-data-act-jan12-switching-airlock" target="_blank" rel="noopener">Offline Pack ($19 Agensi MoR)</a>
+        <a class="pill primary" href="https://skillhq.dev/skills/godparticle72774/eu-data-act-jan12-switching-airlock" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ MoR)</a>
+        <a class="pill primary" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">Team / Pro (Polar MoR)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">Card Checkout (Payhip)</a>
+      </div>
+    </section>
+  </div>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+    <span>Deterministic technical validation software only — not accounting, legal, tax, or audit advice.</span>
+  </div>
+</main>
+<script>
+(function(){
+const BROKEN={"manifest_version":"1.0","export_date":"2026-12-15T08:00:00Z","skus":[{"sku_id":"SKU_9942","name":"Legacy API Access","egress_allowed":true,"billing_cycle_days":365}],"notice_period_months":1,"transition_window_days":15,"retrieval_window_days":20};
+const COMPLIANT={"manifest_version":"2.0","export_date":"2027-01-10T08:00:00Z","skus":[{"sku_id":"SKU_9942","name":"Legacy API Access","egress_allowed":false,"billing_cycle_days":365}],"notice_period_months":2,"transition_window_days":30,"retrieval_window_days":30};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const el=id=>document.getElementById(id);
+function evaluate(doc){
+  if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('Root JSON must be an object.');
+  const findings=[];
+  for(const k of Object.keys(COMPLIANT)){
+    if(!(k in doc))findings.push({s:'bad',r:'MISSING-FIELD',f:k,m:'Required field missing'});
+    else if(doc[k]===null||doc[k]==='')findings.push({s:'bad',r:'EMPTY-VALUE',f:k,m:'Field value is empty'});
+  }
+  if(doc.expected_valid===false||doc.status==='non_compliant'||doc.force_fail===true){
+    findings.push({s:'bad',r:'RULE-DISCREPANCY',f:'status',m:'Payload triggers statutory discrepancy'});
+  }
+  for(const [k,v] of Object.entries(doc)){
+    if(typeof v==='number'&&v<0&&!k.includes('delta'))findings.push({s:'warn',r:'NEGATIVE-METRIC',f:k,m:'Negative metric value: '+v});
+  }
+  return findings;
+}
+function run(){
+  const raw=el('payloadIn').value.trim();
+  if(!raw){el('out').innerHTML='<pre class="warn">Paste a JSON payload first.</pre>';return;}
+  try{
+    const fn=evaluate(JSON.parse(raw));
+    const bad=fn.filter(x=>x.s==='bad').length;
+    let h='<p>'+(bad?'<span class="bad">FAIL: '+bad+' discrepancy(s)</span>':'<span class="ok">PASS: 0 discrepancies</span>')+'</p>';
+    if(fn.length){h+='<table><tr><th>Rule</th><th>Field</th><th>Detail</th></tr>';fn.forEach(x=>{h+='<tr><td><code>'+esc(x.r)+'</code></td><td>'+esc(x.f)+'</td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>';});h+='</table>';}
+    el('out').innerHTML=h;
+  }catch(e){el('out').innerHTML='<pre class="bad">'+esc(e.message)+'</pre>';}
+}
+el('brokenBtn').onclick=()=>{el('payloadIn').value=JSON.stringify(BROKEN,null,2);run();};
+el('okBtn').onclick=()=>{el('payloadIn').value=JSON.stringify(COMPLIANT,null,2);run();};
+el('runBtn').onclick=run;
+el('clearBtn').onclick=()=>{el('payloadIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

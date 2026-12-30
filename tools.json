@@ -1,0 +1,83 @@
+{
+  "tools": [
+    {
+      "name": "eu_data_act_jan12_switching_airlock_validate_record",
+      "description": "Validate one JSON record offline against BIG-04 deterministic rules with fix_hint remediation.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "x_error_remediation": {
+        "fix_hint": "Provide all required BIG-04 record fields matching deterministic ruleset thresholds.",
+        "example_valid_input": {
+          "record": {
+            "record_id": "REC-001",
+            "status": "valid"
+          }
+        }
+      }
+    },
+    {
+      "name": "eu_data_act_jan12_switching_airlock_batch_audit",
+      "description": "Audit a batch of BIG-04 records offline and emit structured validation findings.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "records"
+        ]
+      },
+      "x_error_remediation": {
+        "fix_hint": "Submit a non-empty array of JSON record objects matching the ruleset schema.",
+        "example_valid_input": {
+          "records": [
+            {
+              "record_id": "REC-001",
+              "status": "valid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "eu_data_act_jan12_switching_airlock_list_rules",
+      "description": "Return deterministic BIG-04 ruleset definitions, severity levels, and thresholds.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

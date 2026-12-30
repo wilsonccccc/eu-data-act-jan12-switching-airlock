@@ -1,0 +1,56 @@
+[
+  {
+    "record_id": "rec-batch-valid",
+    "effective_cliff": "2027-01-12",
+    "manifest": {
+      "data_categories": [
+        "logs"
+      ],
+      "retention_windows_days": {
+        "logs": 30
+      },
+      "export_format": "json"
+    },
+    "contract_metadata": {
+      "notice_months": 1.5,
+      "transition_days": 40,
+      "retrieval_days": 40
+    },
+    "billing_skus": []
+  },
+  {
+    "record_id": "rec-batch-invalid",
+    "effective_cliff": "2027-01-11",
+    "manifest": {},
+    "contract_metadata": {
+      "notice_months": 2.5,
+      "transition_days": 29,
+      "retrieval_days": 30
+    },
+    "billing_skus": [
+      {
+        "sku_id": "SKU-BAD",
+        "egress_tier": "no-egress"
+      }
+    ]
+  },
+  {
+    "record_id": "rec-batch-boundary",
+    "effective_cliff": "2027-01-12",
+    "manifest": {
+      "data_categories": [
+        "metrics"
+      ],
+      "retention_windows_days": {
+        "metrics": 1
+      },
+      "export_format": "xml"
+    },
+    "contract_metadata": {
+      "notice_months": 2.0,
+      "transition_days": 30,
+      "retrieval_days": 30
+    },
+    "billing_skus": []
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "record_id": "rec-001",
+  "effective_cliff": "2027-01-12",
+  "manifest": {
+    "data_categories": [
+      "customer_records",
+      "telemetry"
+    ],
+    "retention_windows_days": {
+      "customer_records": 365,
+      "telemetry": 90
+    },
+    "export_format": "json-lines"
+  },
+  "contract_metadata": {
+    "notice_months": 2.0,
+    "transition_days": 45,
+    "retrieval_days": 60
+  },
+  "billing_skus": [
+    {
+      "sku_id": "SKU-A",
+      "egress_tier": "standard"
+    },
+    {
+      "sku_id": "SKU-B",
+      "egress_tier": "premium"
+    }
+  ]
+}

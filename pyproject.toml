@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu-data-act-jan12-switching-airlock"
+version = "1.0.0"
+description = "Offline deterministic Regulation (EU) 2023/2854 (EU Data Act) Chapter VI Articles 23-31 compliance airlock for Jan 12, 2027 cloud switching and zero-egress validation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "GodParticle" }]
+keywords = ["compliance", "validation", "deterministic", "offline", "mcp", "ec-02"]
+dependencies = ["gp-agent-chassis>=1.0.1,<2"]
+
+[project.urls]
+Homepage = "https://github.com/GodParticle72774/eu-data-act-jan12-switching-airlock"
+Repository = "https://github.com/GodParticle72774/eu-data-act-jan12-switching-airlock"
+Issues = "https://github.com/GodParticle72774/eu-data-act-jan12-switching-airlock/issues"
+
+[project.scripts]
+eu-data-act-jan12-switching-airlock = "eu_data_act_jan12_switching_airlock.mcp_server:main"
+eu-data-act-jan12-switching-airlock-cli = "eu_data_act_jan12_switching_airlock.cli:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../gp_agent_chassis/src"]

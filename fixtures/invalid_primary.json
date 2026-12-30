@@ -1,0 +1,16 @@
+{
+  "record_id": "rec-err-1",
+  "effective_cliff": "not-a-date",
+  "manifest": {},
+  "contract_metadata": {
+    "notice_months": 3.5,
+    "transition_days": 20,
+    "retrieval_days": 15
+  },
+  "billing_skus": [
+    {
+      "sku_id": "SKU-ZERO",
+      "egress_tier": "zero-egress"
+    }
+  ]
+}

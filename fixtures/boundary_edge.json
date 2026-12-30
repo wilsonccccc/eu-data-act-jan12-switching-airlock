@@ -1,0 +1,15 @@
+{
+  "record_id": "rec-boundary-1",
+  "effective_cliff": "2027-01-12",
+  "manifest": {
+    "data_categories": [],
+    "retention_windows_days": {},
+    "export_format": "csv"
+  },
+  "contract_metadata": {
+    "notice_months": 2.0,
+    "transition_days": 30,
+    "retrieval_days": 30
+  },
+  "billing_skus": []
+}
