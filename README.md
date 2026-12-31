@@ -18,7 +18,7 @@ Deterministic, offline Regulation (EU) 2023/2854 (EU Data Act) Chapter VI (Artic
 ## Quickstart
 
 ```bash
-uvx eu-data-act-jan12-switching-airlock==1.0.0 --help
+uvx eu-data-act-jan12-switching-airlock==1.0.1 --help
 eu-data-act-jan12-switching-airlock --transport stdio
 eu-data-act-jan12-switching-airlock --transport http --host 127.0.0.1 --port 8000
 eu-data-act-jan12-switching-airlock-cli --rules

@@ -145,6 +145,49 @@ class TestSarifOutput:
             assert report.get("version") == "2.1.0"
             assert "runs" in report
 
+    def test_cli_record_json_valid_and_sarif_out(self, tmp_path, capsys) -> None:
+        from eu_data_act_jan12_switching_airlock import cli as _cli_mod
+
+        sarif_out = tmp_path / "valid.sarif.json"
+        rc = _cli_mod.main(["--record-json", json.dumps(EXAMPLE_VALID_RECORD), "--sarif-out", str(sarif_out)])
+        assert rc == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert payload["valid"] is True
+        assert payload["findings_count"] == 0
+        assert payload["findings"] == []
+        sarif_doc = json.loads(sarif_out.read_text(encoding="utf-8"))
+        assert sarif_doc["version"] == "2.1.0"
+        assert sarif_doc["runs"][0]["results"] == []
+
+    def test_cli_record_json_invalid_rc2_and_sarif_out(self, tmp_path, capsys) -> None:
+        from eu_data_act_jan12_switching_airlock import cli as _cli_mod
+
+        invalid_rec = {
+            "record_id": "rec-invalid-cli",
+            "effective_cliff": "2027-01-11",
+            "manifest": {},
+            "contract_metadata": {"notice_months": 4.0, "transition_days": 10, "retrieval_days": 15},
+            "billing_skus": [{"sku_id": "SKU-ZERO", "egress_tier": "zero-egress"}],
+        }
+        sarif_out = tmp_path / "invalid.sarif.json"
+        rc = _cli_mod.main(["--record-json", json.dumps(invalid_rec), "--sarif-out", str(sarif_out)])
+        assert rc == 2
+        payload = json.loads(capsys.readouterr().out)
+        assert payload["valid"] is False
+        assert payload["findings_count"] >= 4
+        sarif_doc = json.loads(sarif_out.read_text(encoding="utf-8"))
+        results = sarif_doc["runs"][0]["results"]
+        rule_ids = {r["ruleId"] for r in results}
+        assert "DA-ACT-ART23-MANIFEST-COMPLETE" in rule_ids
+        assert "DA-ACT-ART25-NOTICE-WINDOWS" in rule_ids
+        assert "DA-ACT-ART29-ZERO-EGRESS-BILLING" in rule_ids
+
+        rc_sarif = _cli_mod.main(["--record-json", json.dumps(invalid_rec), "--format", "sarif"])
+        assert rc_sarif == 2
+        stdout_sarif = json.loads(capsys.readouterr().out)
+        assert stdout_sarif["version"] == "2.1.0"
+        assert len(stdout_sarif["runs"][0]["results"]) == payload["findings_count"]
+
 
 class TestMcpServerHandleRpc:
     """Tests for mcp_server.handle_rpc."""

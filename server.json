@@ -3,7 +3,7 @@
   "name": "io.github.GodParticle72774/eu-data-act-jan12-switching-airlock",
   "title": "EU Data Act Jan 12 Switching Airlock",
   "description": "Offline EU Data Act (EU 2023/2854) Ch. VI cloud switching and zero-egress compliance validator.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://github.com/GodParticle72774/eu-data-act-jan12-switching-airlock",
   "repository": {
     "url": "https://github.com/GodParticle72774/eu-data-act-jan12-switching-airlock",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "eu-data-act-jan12-switching-airlock",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       }

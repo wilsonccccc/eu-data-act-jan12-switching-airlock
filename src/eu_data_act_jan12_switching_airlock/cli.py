@@ -17,6 +17,23 @@ def _load_engine_api() -> tuple[dict[str, Any], Any, Any, Any]:
     return _engine.RULESET, _engine.validate_record, _engine.audit_batch, sarif_fn
 
 
+def _normalize_record_result(raw: Any, *, record: Any = None) -> dict[str, Any]:
+    """Normalize tuple (valid, findings) or dict record validation outputs into a result dict."""
+    if isinstance(raw, dict):
+        return raw
+    if isinstance(raw, (tuple, list)) and len(raw) == 2:
+        is_valid = bool(raw[0])
+        findings = list(raw[1] or [])
+        rec_id = record.get("record_id") if isinstance(record, dict) else None
+        return {
+            "record_id": rec_id,
+            "valid": is_valid,
+            "findings_count": len(findings),
+            "findings": findings,
+        }
+    return {"record_id": None, "valid": False, "findings_count": 0, "findings": []}
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run offline deterministic compliance validation CLI."""
     parser = argparse.ArgumentParser(prog="eu-data-act-jan12-switching-airlock-cli", description="Offline deterministic validator")
@@ -31,7 +48,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(ruleset))
         return 0
     if args.record_json:
-        res = validate_record_fn(json.loads(args.record_json))
+        payload = json.loads(args.record_json)
+        res = _normalize_record_result(validate_record_fn(payload), record=payload)
         sarif_doc = sarif_fn([res])
         if args.sarif_out:
             args.sarif_out.write_text(json.dumps(sarif_doc) + "\n", encoding="utf-8")
@@ -41,7 +59,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.batch_file:
         data = json.loads(args.batch_file.read_text(encoding="utf-8"))
         res = audit_batch_fn(data)
-        sarif_doc = sarif_fn(res.get("results", []))
+        sarif_doc = (
+            res["sarif"]
+            if isinstance(res, dict) and isinstance(res.get("sarif"), dict)
+            else sarif_fn(res.get("results", []))
+        )
         if args.sarif_out:
             args.sarif_out.write_text(json.dumps(sarif_doc) + "\n", encoding="utf-8")
         out_obj = sarif_doc if args.format == "sarif" else res
