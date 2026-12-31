@@ -1,5 +1,7 @@
 # EU Data Act Jan 12 Switching Airlock (`eu-data-act-jan12-switching-airlock`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79/badge.svg)](https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79)
+
 <!-- mcp-name: io.github.GodParticle72774/eu-data-act-jan12-switching-airlock -->
 
 Deterministic, offline Regulation (EU) 2023/2854 (EU Data Act) Chapter VI (Articles 23-31) cloud and SaaS switching technical validator and MCP server built on `gp-agent-chassis` (`BIG-04` / `EC-02`).
